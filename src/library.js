@@ -33,4 +33,12 @@ function returnBook(id) {
   return book;
 }
 
-module.exports = { MAX_BORROW_DAYS, books, listBooks, borrowBook, returnBook };
+function searchBooks(keyword) {
+  const text = String(keyword).toLowerCase();
+  return books.filter((book) =>
+    book.title.toLowerCase().includes(text) ||
+    book.author.toLowerCase().includes(text)
+  );
+}
+
+module.exports = { MAX_BORROW_DAYS, books, listBooks, borrowBook, returnBook, searchBooks };
