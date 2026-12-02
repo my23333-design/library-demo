@@ -1,6 +1,6 @@
 'use strict';
 
-const MAX_BORROW_DAYS = 30;
+const MAX_BORROW_DAYS = 60;
 
 const books = [
   { id: 1, title: 'Clean Code', author: 'Robert C. Martin', available: true },
@@ -33,4 +33,12 @@ function returnBook(id) {
   return book;
 }
 
-module.exports = { MAX_BORROW_DAYS, books, listBooks, borrowBook, returnBook };
+function searchBooks(keyword) {
+  const text = String(keyword).toLowerCase();
+  return books.filter((book) =>
+    book.title.toLowerCase().includes(text) ||
+    book.author.toLowerCase().includes(text)
+  );
+}
+
+module.exports = { MAX_BORROW_DAYS, books, listBooks, borrowBook, returnBook, searchBooks };
