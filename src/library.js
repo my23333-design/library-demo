@@ -1,6 +1,6 @@
 'use strict';
 
-const MAX_BORROW_DAYS = 30;
+const MAX_BORROW_DAYS = 45;
 
 const books = [
   { id: 1, title: 'Clean Code', author: 'Robert C. Martin', available: true },
