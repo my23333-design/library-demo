@@ -41,4 +41,8 @@ function searchBooks(keyword) {
   );
 }
 
-module.exports = { MAX_BORROW_DAYS, books, listBooks, borrowBook, returnBook, searchBooks };
+function countAvailableBooks() {
+  return books.filter((book) => book.available).length;
+}
+
+module.exports = { MAX_BORROW_DAYS, books, listBooks, borrowBook, returnBook, searchBooks, countAvailableBooks };

@@ -7,6 +7,7 @@ A small library management demo for the Git version control lab.
 - List all books
 - Borrow a book
 - Return a book
+- Count available books
 
 ## Usage
 
