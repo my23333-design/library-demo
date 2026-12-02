@@ -24,4 +24,13 @@ function borrowBook(id) {
   return book;
 }
 
-module.exports = { MAX_BORROW_DAYS, books, listBooks, borrowBook };
+function returnBook(id) {
+  const book = books.find((item) => item.id === id);
+  if (!book) {
+    throw new Error(`Book ${id} not found`);
+  }
+  book.available = true;
+  return book;
+}
+
+module.exports = { MAX_BORROW_DAYS, books, listBooks, borrowBook, returnBook };
